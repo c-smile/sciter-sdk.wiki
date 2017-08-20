@@ -12,7 +12,7 @@ All three classes expose `render()` function that you may call in paintContent o
 
 morph.tis exposes a lot of easing function in namespace Ease. Easing function is the function that returns point on some curve at specified time.
 
-It also attaches `morph(from/*Object*/, to/*Object*/, position = 0.0 )` function to Object, Array, Tuple and Element classes. Each morph function returns intermediate state between states defined by the object `from` (equivalent to position 0) and object `to` (equivalent to position 1), interpolating all properties contained in the objects. F.e. `morph({x:0; y:0}, {x:100; y:200}, 0.33)` will return `{x:33; y:66}` object.
+It also attaches `morph(fromObject, toObject, position = 0.0 )` function to Object, Array, Tuple and Element classes. Each morph function returns intermediate state between states defined by the fromObject (equivalent to position 0) and the toObject (equivalent to position 1), interpolating all properties contained in the objects. F.e. `morph({x:0; y:0}, {x:100; y:200}, 0.33)` will return `{x:33; y:66}` object.
 
 Animated objects may have arbitrarily complex structure. Moreover, Element.morph simplifies animation of CSS properties by providing natural default values for undefined ones, such as opacity=1 and rotate=0.
 
