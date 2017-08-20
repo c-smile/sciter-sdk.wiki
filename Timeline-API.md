@@ -10,7 +10,7 @@ All three classes expose `render()` function that you may call in paintContent o
 
 ## Module morph.tis
 
-morph.tis exposes a lot of easing function in namespace Ease. Easing function is the function that returns point on some curve at specified time.
+Module morph.tis exposes a lot of easing function in namespace Ease. Easing function is the function that returns point on some curve at specified time.
 
 It also attaches `morph(fromObject, toObject, position = 0.0 )` function to Object, Array, Tuple and Element classes. Each morph function returns intermediate state between states defined by the fromObject (equivalent to position 0) and the toObject (equivalent to position 1), interpolating all properties contained in the objects. F.e. `morph({x:0; y:0}, {x:100; y:200}, 0.33)` will return `{x:33; y:66}` object.
 
@@ -23,14 +23,16 @@ Animated objects may have arbitrarily complex structure. Moreover, Element.morph
 
 Class Tween implements a single, non-repeated animation.
 
-Constructor `Tween(target, params = null , tovars/*:Object*/ = null, fromvars/*:Object*/ = null)` where `params` may have the following fields:
+Constructor `Tween(target, params = null , toObject = null, fromObject = null)` where `params` may have the following fields:
 * duration - duration of animation in seconds
 * start - starting time
 * ease - easing function (see above), can be also provided as symbol or string with a name of function from Ease namespace
 * reversed - play animation from end to start
 * onStart, onStop - functions to call on animation start/finish
 
-Tween object provides the following r/w properties: duration, startTime, reversed.
+If fromObject or toObject are omitted, the current object state is used.
+
+Tween object exposes the following r/w properties: duration, startTime, reversed.
 
 R/W property `state` holds the current animation state:
 * `#dormant`: waiting for animation (the initial state)
