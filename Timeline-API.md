@@ -1,8 +1,8 @@
 The Timeline API is placed in SDK samples\animations\timeline directory, with two examples provided in samples\animations. It's modelled after [GreenSock Animation Platform](https://greensock.com/gsap) (GSAP), albeit much more limited. Nevertheless, it's recommended to start learning with excellent GSAP tutorials and docs to get overall idea of this API.
 
 The Timeline API provides the following classes:
-* class Tween animates DOM object properties, f.e. `Tween($(#button), {duration:2}, {opacity:1; scale:1}, {opacity:0; scale:0})` animates the button appearance in 2 seconds.
-* class TweenRepeater extends Tween with repeated animations (including endless).
+* class Tween animates object properties, f.e. `Tween($(#button), {duration:2}, {opacity:1; scale:1}, {opacity:0; scale:0})` animates the button appearance in 2 seconds.
+* class TweenRepeater extends Tween with repeated animations (including endless ones).
 * class Timeline is animation sequencer composing multiple animations in sequential, parallel and delayed ways.
 
 All three classes expose `render()` function that you may call in paintContent or run by element.animate. The Timeline class also exposes function `play()` that runs `animate` on the object.
@@ -41,3 +41,10 @@ R/W property `state` holds the current animation state:
 Function `render(progress /*0.0 ... 1.0*/)` morphs object properties to the specified progress stage. Note that it doesn't called automatically by timer nor draws anything itself. It's up to you to call this function by timer or paintContent, and it's up to you to ensure that properties being animated have some visual appearance (or not).
 
 Function `advance(toTime)` moves object into state at specified time, making it active or complete, and renders it. 
+
+
+### Class Timeline
+
+Class Timeline implements an animation scenario, allowing individual animations to perform sequentially, parallelly or partially overlapped. Inheriting from Tween, it supports all its initialization parameters, properties and methods.
+
+Function `play(onStart = null,onStop = null)` plays the entire animation scenario, once onStart and onStop functions were assigned to the corresponding fields in the Timeline object.
