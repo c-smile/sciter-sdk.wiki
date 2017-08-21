@@ -45,16 +45,23 @@ Function `render(progress /*0.0 ... 1.0*/)` morphs object properties to the spec
 Function `advance(toTime)` moves object into state at specified time, making it active or complete, and renders it. 
 
 
+### Class TweenRepeater
+
+Class TweenRepeater implements a repeated animation. Inheriting from Tween, it supports all its initialization parameters, properties and methods.
+
+Constructor `TweenRepeater(tween, nrepeats, doswing, onStart, onStop)` creates repeatable version of tween repeating `nrepeats` times, calling `onStart` prior to animation start, and calling `onStop` when animation finished. If `swing` is true, then animation direction is reversed on each cycle (making smooth animation), otherwise it always goes in the same direction.
+
+
 ### Class Timeline
 
 Class Timeline implements an animation scenario, allowing individual animations to perform sequentially, parallelly or partially overlapped. Inheriting from Tween, it supports all its initialization parameters, properties and methods.
 
 Function `defaults(params)` sets default parameters for further animations added to scenario. Example: `defaults { duration: 1s, ease: Ease.quadOut }`.
 
-Functions `from(target, params, fromVars)`, `to(target, params, toVars)` and `fromTo(target, params, fromVars, toVars)` add next animation to the scenario, f.e. `to( rings[0], { start:0.0s }, { angle:90deg, color:rgb(127,0,127) } )`.
+Functions `from(target, params, fromVars)`, `to(target, params, toVars)` and `fromTo(target, params, fromVars, toVars)` add next animation to the scenario, f.e. `to(rings, { start:0.0s }, { angle:90deg, color:rgb(127,0,127) } )`.
 
 Function `label(name, position = null )` labels current or specified position. F.e. you can anchor current position with `label("final-scene")` and later use it with `start: [label:"final-scene", 0.2s]` in the params object.
 
-Function `add(child)` adds existing Tween or Tween-derived object (it may be TweenRepeater or entire Timeline) to the scenario. Tween cannot belong to two Timelines simultaneously, so it will be removed from previous scenario if required.
+Function `add(child)` adds existing [Tween](#class-tween) or Tween-derived object (it may be [TweenRepeater](#class-tweenrepeater) or entire Timeline) to the scenario. Tween cannot belong to two Timelines simultaneously, so it will be removed from previous scenario if required.
 
 Function `play(onStart = null,onStop = null)` plays the entire animation scenario, once onStart and onStop functions were assigned to the corresponding fields in the Timeline object.
