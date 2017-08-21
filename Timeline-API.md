@@ -58,7 +58,9 @@ Class Timeline implements an animation scenario, allowing individual animations 
 
 Function `defaults(params)` sets default parameters for further animations added to scenario. Example: `defaults { duration: 1s, ease: Ease.quadOut }`.
 
-Functions `from(target, params, fromVars)`, `to(target, params, toVars)` and `fromTo(target, params, fromVars, toVars)` add next animation to the scenario, f.e. `to(rings, { start:0.0s }, { angle:90deg, color:rgb(127,0,127) } )`.
+Functions `from(target, params, fromVars)`, `to(target, params, toVars)` and `fromTo(target, params, fromVars, toVars)` add next animation to the scenario, f.e. `to(rings, { start:0.0s }, { angle:90deg, color:rgb(127,0,127) } )`
+- if `params` include field `repeats`, then `TweenRepeater(tween, params.repeats, params.swing, params.onStart, params.onStop)` animation is created
+- `target` may be an array, in this case all animations are started simultaneously or staggered with offset specified by `interval`. Example: `to( $$(picture), {interval:0.3s, repeats:8, swing:true}, {x: 0})`
 
 Function `label(name, position=null)` labels current or specified position. F.e. you can anchor current position with `label("final-scene")` and later use it with `start: [label:"final-scene", 0.2s]` in the params object.
 
